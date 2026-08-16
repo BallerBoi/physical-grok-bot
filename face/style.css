@@ -1,0 +1,269 @@
+:root {
+  --bg: #000000;
+  --teal: #2ec4b6;
+  --gold: #d4a017;
+  --red: #e23d3d;
+  --label: rgba(255, 255, 255, 0.55);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: #fff;
+  font-family: "SF Pro Rounded", "Avenir Next", "Segoe UI", sans-serif;
+  cursor: default;
+}
+
+body {
+  display: grid;
+  place-items: center;
+}
+
+.orb {
+  position: relative;
+  width: min(100vw, 100vh);
+  height: min(100vw, 100vh);
+  outline: none;
+}
+
+.orb-stage {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #000;
+  isolation: isolate;
+}
+
+.face-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 220ms ease, transform 420ms ease;
+  will-change: transform, opacity;
+}
+
+.waveform {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.ring-glow {
+  position: absolute;
+  inset: 4%;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: inset 0 0 0 0 transparent;
+  transition: opacity 250ms ease, box-shadow 250ms ease;
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  box-shadow: inset 0 0 48px 18px rgba(0, 0, 0, 0.55);
+}
+
+.hud {
+  position: absolute;
+  left: 50%;
+  bottom: 5.5%;
+  transform: translateX(-50%);
+  width: 78%;
+  text-align: center;
+  pointer-events: none;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.orb.show-hud .hud,
+.orb:focus-visible .hud {
+  opacity: 1;
+}
+
+#state-label {
+  font-size: clamp(0.7rem, 2.2vw, 0.95rem);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--label);
+}
+
+.hint {
+  font-size: clamp(0.55rem, 1.6vw, 0.72rem);
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.28);
+}
+
+/* ---- state motion ---- */
+
+.state-idle .face-img {
+  animation: breathe 4.8s ease-in-out infinite;
+}
+
+.state-listening .face-img {
+  animation: listen-pulse 1.6s ease-in-out infinite;
+}
+
+.state-listening .ring-glow {
+  opacity: 1;
+  box-shadow:
+    inset 0 0 0 3px rgba(46, 196, 182, 0.35),
+    0 0 28px 4px rgba(46, 196, 182, 0.25);
+  animation: ring-teal 1.6s ease-in-out infinite;
+}
+
+.state-thinking .face-img {
+  animation: think-sway 2.8s ease-in-out infinite;
+}
+
+.state-thinking .ring-glow {
+  opacity: 1;
+  box-shadow:
+    inset 0 0 0 3px rgba(212, 160, 23, 0.32),
+    0 0 24px 3px rgba(212, 160, 23, 0.2);
+  animation: ring-gold 2.4s linear infinite;
+}
+
+.state-speaking .face-img {
+  animation: speak-bob 0.9s ease-in-out infinite;
+}
+
+.state-speaking .waveform {
+  opacity: 1;
+}
+
+.state-speaking .ring-glow {
+  opacity: 1;
+  box-shadow:
+    inset 0 0 0 3px rgba(212, 160, 23, 0.28),
+    0 0 22px 2px rgba(212, 160, 23, 0.18);
+}
+
+.state-error .face-img {
+  animation: error-shake 0.55s ease-in-out 2;
+}
+
+.state-error .ring-glow {
+  opacity: 1;
+  box-shadow:
+    inset 0 0 0 3px rgba(226, 61, 61, 0.4),
+    0 0 26px 4px rgba(226, 61, 61, 0.28);
+  animation: ring-red 1.1s ease-in-out infinite;
+}
+
+.orb.pressed .face-img {
+  transform: scale(0.985);
+  transition: transform 80ms ease;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.018);
+  }
+}
+
+@keyframes listen-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+}
+
+@keyframes think-sway {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(1.2%) rotate(-1.2deg);
+  }
+}
+
+@keyframes speak-bob {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-0.8%) scale(1.015);
+  }
+}
+
+@keyframes error-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-1.4%);
+  }
+  75% {
+    transform: translateX(1.4%);
+  }
+}
+
+@keyframes ring-teal {
+  0%,
+  100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes ring-gold {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ring-red {
+  0%,
+  100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (hover: hover) {
+  .orb:hover .hud {
+    opacity: 1;
+  }
+}

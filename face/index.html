@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Grok Bot</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="orb" class="orb state-idle" role="button" aria-label="Grok Bot face" tabindex="0">
+    <div class="orb-stage">
+      <img id="face-img" class="face-img" src="assets/idle.png" alt="" draggable="false" />
+      <canvas id="waveform" class="waveform" width="1080" height="1080" aria-hidden="true"></canvas>
+      <div class="ring-glow" aria-hidden="true"></div>
+      <div class="vignette" aria-hidden="true"></div>
+    </div>
+    <div id="hud" class="hud" aria-live="polite">
+      <span id="state-label">IDLE</span>
+      <span id="hint" class="hint">tap to talk · hold to idle · space / I / 1–5 / E / R</span>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

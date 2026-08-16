@@ -1,0 +1,3 @@
+# Physical Grok Bot — device controller
+# No third-party packages required (Python 3.10+ stdlib only).
+# Optional later: websockets, sounddevice, etc. for Pi hardware I/O.
